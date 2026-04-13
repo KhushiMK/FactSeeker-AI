@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FactSeeker AI | Fake News Detection</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar" id="topNavbar">
+        <div class="nav-logo">FactSeeker AI 🧠</div>
+        <div class="profile-section" id="profileSection">
+            <div class="profile-icon">👤</div>
+            <div class="dropdown-menu">
+                <div class="dropdown-item username">User Account</div>
+                <div class="dropdown-item" id="userDisplayName">guest@factseeker.ai</div>
+                <div class="dropdown-divider"></div>
+                <div class="dropdown-item logout-btn" onclick="logout()">
+                    Logout
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <header>
+            <h1>FactSeeker AI 🧠</h1>
+            <p>Advanced AI-powered fake news detection for a trustful web.</p>
+        </header>
+
+        <!-- Auth Section -->
+        <div id="authSection" class="auth-container">
+            <!-- Login Card -->
+            <div id="loginCard" class="card">
+                <h2 class="section-title">Welcome Back</h2>
+                <div class="form-group">
+                    <label for="loginEmail">Email</label>
+                    <input type="text" id="loginEmail" placeholder="name@company.com">
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" placeholder="••••••••">
+                </div>
+                <button class="btn btn-primary" onclick="handleAuth('login')">Login</button>
+                <button class="btn btn-link" onclick="toggleAuth()">Don't have an account? Register</button>
+            </div>
+
+            <!-- Register Card -->
+            <div id="registerCard" class="card hidden">
+                <h2 class="section-title">Create Account</h2>
+                <div class="form-group">
+                    <label for="regEmail">Email</label>
+                    <input type="text" id="regEmail" placeholder="name@company.com">
+                </div>
+                <div class="form-group">
+                    <label for="regPassword">Password</label>
+                    <input type="password" id="regPassword" placeholder="••••••••">
+                </div>
+                <div class="form-group">
+                    <label for="regConfirm">Confirm Password</label>
+                    <input type="password" id="regConfirm" placeholder="••••••••">
+                </div>
+                <button class="btn btn-primary" onclick="handleAuth('register')">Register</button>
+                <button class="btn btn-link" onclick="toggleAuth()">Already have an account? Login</button>
+            </div>
+        </div>
+
+        <!-- Main App Section (Hidden by default until login) -->
+        <div id="appSection" class="hidden">
+            <div id="errorMessage" class="hidden"></div>
+
+            <div class="card analysis-card">
+                <h2 class="section-title">Analyze Content</h2>
+                <div class="form-group">
+                    <label>News URL</label>
+                    <input type="url" id="newsUrl" placeholder="https://news-site.com/article-url">
+                </div>
+                <div class="form-group">
+                    <label>Or Paste Article Text</label>
+                    <textarea id="newsText" rows="6" placeholder="Paste the content of the article here..."></textarea>
+                </div>
+                <button id="analyzeBtn" class="btn btn-primary" onclick="analyzeNews()">
+                    <div class="spinner" id="loadingSpinner"></div>
+                    Analyze Now
+                </button>
+            </div>
+
+            <!-- Result Card -->
+            <div id="resultCard" class="card">
+                <div id="predictionBadge" class="prediction-badge">REAL</div>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="label">ML Confidence</div>
+                        <div class="value" id="mlConfidence">0.00%</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="label">Final Score</div>
+                        <div class="value" id="finalScore">0.00</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="label">Sentiment</div>
+                        <div class="value" id="sentiment">Neutral</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- History Section -->
+            <div class="card">
+                <h2 class="section-title">📜 Recent Analysis</h2>
+                <div id="historyContainer">
+                    <!-- History items will be injected here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/script.js"></script>
+</body>
+</html>
